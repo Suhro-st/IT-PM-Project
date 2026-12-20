@@ -1,8 +1,8 @@
 <?php
-$hostname = "localhost";
-$username = "root";
-$password = "";
-$database = "ecommerce_kampus";
+$hostname = getenv("DB_HOST") ?: "localhost";
+$username = getenv("DB_USER") ?: "root";
+$password = getenv("DB_PASS") !== false ? getenv("DB_PASS") : "";
+$database = getenv("DB_NAME") ?: "ecommerce_kampus";
 
 $conn = mysqli_connect(
     $hostname,
